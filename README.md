@@ -19,5 +19,5 @@ Official website and Privacy Policy for **Chess Offline: WiFi & Hotspot** (`com.
 
 ## Contact
 
-- Developer: Manuel Sintos (Quezon City, Metro Manila, Philippines)
+- Developer: Manuel Sintos
 - Email: manuelsintos21@gmail.com
