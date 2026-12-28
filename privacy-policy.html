@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Chess Offline: WiFi &amp; Hotspot | Manuel Sintos</title>
+  <meta name="description" content="Official Privacy Policy for Chess Offline: WiFi &amp; Hotspot (com.chessoffline.app) for Android by Manuel Sintos. Covers local-first storage, offline multiplayer permissions, Google AdMob (Free tier), Google Play Billing (PRO Lifetime), and embedded Stockfish 16." />
+  <meta name="author" content="Manuel Sintos" />
+  <meta name="theme-color" content="#081b11" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Privacy Policy — Chess Offline: WiFi &amp; Hotspot" />
+  <meta property="og:description" content="Official Privacy Policy for Chess Offline: WiFi &amp; Hotspot (com.chessoffline.app) on Android." />
+  <meta property="og:url" content="https://manueel21.github.io/chess-offline/privacy-policy.html" />
+  <meta property="og:image" content="https://manueel21.github.io/chess-offline/feature-graphic.png" />
+
+  <link rel="icon" type="image/png" href="./app-icon.png" />
+
+  <style>
+    :root {
+      --bg: #081b11;
+      --bg-deep: #05120b;
+      --bg-elevated: #0b2316;
+      --card: #0e2c1c;
+      --card-alt: #133824;
+      --code-bg: #06150d;
+      --border: rgba(212, 166, 74, 0.22);
+      --border-strong: rgba(242, 201, 107, 0.44);
+      --gold: #f2c96b;
+      --gold-deep: #d4a64a;
+      --gold-soft: rgba(242, 201, 107, 0.12);
+      --gold-border: rgba(242, 201, 107, 0.36);
+      --gold-text: #f2c96b;
+      --emerald-accent: #38c179;
+      --text: #f4f1e6;
+      --text-secondary: #cfd9d1;
+      --text-muted: #93a69a;
+      --shadow: 0 22px 54px rgba(0, 0, 0, 0.48);
+      --glow:
+        radial-gradient(ellipse 75% 420px at 50% -40px, rgba(35, 118, 70, 0.34), transparent 68%),
+        radial-gradient(circle at 85% 8%, rgba(212, 166, 74, 0.11), transparent 40%);
+      --nav-bg: rgba(8, 27, 17, 0.84);
+      --callout-bg: rgba(19, 56, 36, 0.72);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f6f1;
+      --bg-deep: #eaeedf;
+      --bg-elevated: #ffffff;
+      --card: #ffffff;
+      --card-alt: #eef3ed;
+      --code-bg: #f1f5ef;
+      --border: rgba(15, 62, 37, 0.14);
+      --border-strong: rgba(154, 111, 24, 0.42);
+      --gold: #b07d1b;
+      --gold-deep: #8c6111;
+      --gold-soft: rgba(176, 125, 27, 0.1);
+      --gold-border: rgba(176, 125, 27, 0.36);
+      --gold-text: #8c6111;
+      --emerald-accent: #146c3f;
+      --text: #0d2417;
+      --text-secondary: #2e4538;
+      --text-muted: #52695b;
+      --shadow: 0 18px 40px rgba(8, 27, 17, 0.08);
+      --glow:
+        radial-gradient(ellipse 70% 360px at 50% -30px, rgba(20, 108, 63, 0.12), transparent 65%),
+        radial-gradient(circle at 85% 8%, rgba(176, 125, 27, 0.08), transparent 40%);
+      --nav-bg: rgba(244, 246, 241, 0.88);
+      --callout-bg: #eef4ec;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--glow);
+      background-repeat: no-repeat;
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a { color: var(--gold-text); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    code, .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85em;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .doc-container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 80;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--emerald-accent));
+      pointer-events: none;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .site-header.scrolled {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.34);
+      border-bottom-color: var(--border-strong);
+    }
+
+    html[data-theme="light"] .site-header.scrolled {
+      box-shadow: 0 8px 24px rgba(8, 27, 17, 0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .brand:hover { text-decoration: none; }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--gold-border);
+      object-fit: cover;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a { color: var(--text-secondary); transition: color 0.18s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold-text); text-decoration: none; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--gold-text);
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--gold-border);
+      background: var(--card-alt);
+      transform: translateY(-1px);
+    }
+
+    @keyframes docFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .doc-wrap {
+      padding: 44px 0 68px;
+    }
+
+    .doc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 42px;
+      box-shadow: var(--shadow);
+      animation: docFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .doc-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold-deep), var(--gold), var(--gold-deep), transparent);
+      opacity: 0.9;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.6vw, 2.4rem);
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      color: var(--text);
+    }
+
+    .meta {
+      margin: 0 0 26px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      align-items: center;
+    }
+
+    .summary-callout {
+      background: var(--callout-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 26px;
+    }
+
+    .summary-callout strong {
+      color: var(--gold-text);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.94rem;
+      letter-spacing: 0.01em;
+    }
+
+    .summary-callout p {
+      margin: 0;
+      font-size: 0.94rem;
+    }
+
+    .toc {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin: 0 0 30px;
+    }
+
+    .toc-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-text);
+      margin: 0 0 12px;
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 6px 24px;
+      font-size: 0.91rem;
+    }
+
+    .toc li {
+      color: var(--text-muted);
+    }
+
+    .toc a {
+      color: var(--text-secondary);
+      transition: color 0.16s ease;
+    }
+
+    .toc a:hover {
+      color: var(--gold-text);
+      text-decoration: none;
+    }
+
+    section {
+      scroll-margin-top: 86px;
+    }
+
+    h2 {
+      margin: 32px 0 12px;
+      font-size: 1.22rem;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      position: relative;
+      padding-left: 14px;
+      line-height: 1.3;
+    }
+
+    h2::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.2em;
+      bottom: 0.2em;
+      width: 3.5px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--gold), var(--gold-deep));
+    }
+
+    p, li {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    p { margin: 0 0 12px; }
+
+    ul {
+      padding-left: 22px;
+      display: grid;
+      gap: 10px;
+      margin: 10px 0 16px;
+    }
+
+    li strong { color: var(--text); }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg-elevated);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+
+    th {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+      background: var(--card-alt);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .contact-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .contact-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .back-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+      color: #0b1f13;
+      box-shadow: 0 8px 20px rgba(212, 166, 74, 0.22);
+    }
+
+    html[data-theme="light"] .btn-primary {
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--card-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover { border-color: var(--gold-border); }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0 42px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      background: var(--bg-deep);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a { color: var(--text-muted); }
+    .footer-links a:hover { color: var(--gold-text); text-decoration: none; }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .doc-card { padding: 26px 20px; border-radius: 18px; }
+      .doc-wrap { padding: 26px 0 46px; }
+      .toc ol { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .scroll-progress { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand" aria-label="Chess Offline Home">
+        <img src="./app-icon.png" alt="Chess Offline icon" class="brand-icon" />
+        <span>Chess Offline</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html">Overview</a>
+        <a href="./privacy-policy.html" class="active">Privacy Policy</a>
+        <a href="https://manueel21.github.io/" target="_blank" rel="noopener noreferrer">Manuel Sintos</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container doc-wrap">
+    <article class="doc-container doc-card">
+      <div class="hero-top">
+        <img src="./app-icon.png" alt="Chess Offline: WiFi &amp; Hotspot app icon" class="hero-icon" />
+        <div>
+          <span class="eyebrow">Official Legal Notice</span>
+          <h1>Privacy Policy</h1>
+        </div>
+      </div>
+
+      <p class="meta">
+        <span><strong>App:</strong> Chess Offline: WiFi &amp; Hotspot</span>
+        <span>&bull;</span>
+        <span><strong>Package:</strong> <code>com.chessoffline.app</code></span>
+        <span>&bull;</span>
+        <span><strong>Effective Date:</strong> December 28, 2026</span>
+        <span>&bull;</span>
+        <span><strong>Developer:</strong> Manuel Sintos</span>
+      </p>
+
+      <div class="summary-callout">
+        <strong>Privacy-First, Local-First Summary</strong>
+        <p>Chess Offline requires <strong>no user accounts</strong>, <strong>no login</strong>, and operates <strong>no developer-owned backend servers</strong>. Your saved games, PGNs, puzzle progress, and player profile stay directly on your device. Internet access is used only on the Free tier to load Google AdMob ads, and by Google Play Billing if you choose to purchase the optional PRO Lifetime upgrade.</p>
+      </div>
+
+      <nav class="toc" aria-label="Table of contents">
+        <p class="toc-title">Table of Contents</p>
+        <ol>
+          <li><a href="#overview">Overview &amp; Local-First Design</a></li>
+          <li><a href="#on-device-data">On-Device Data</a></li>
+          <li><a href="#permissions">Offline Multiplayer &amp; Android Permissions</a></li>
+          <li><a href="#advertising">Advertising &mdash; Google AdMob</a></li>
+          <li><a href="#iap">Optional In-App Purchase (Google Play Billing)</a></li>
+          <li><a href="#security-retention">Data Security &amp; Retention</a></li>
+          <li><a href="#children">Children's Privacy</a></li>
+          <li><a href="#open-source">Open-Source Engine Notice (Stockfish 16)</a></li>
+          <li><a href="#changes-contact">Changes to This Policy &amp; Contact</a></li>
+        </ol>
+      </nav>
+
+      <section id="overview">
+        <h2>1. Overview &amp; Local-First Design</h2>
+        <p>This Privacy Policy explains how <strong>Chess Offline: WiFi &amp; Hotspot</strong> (<code>com.chessoffline.app</code>), published by independent Android developer <strong>Manuel Sintos</strong> (Quezon City, Metro Manila, Philippines), handles information when you install and use the app.</p>
+        <p>Chess Offline is built around a <strong>local-first, offline-first architecture</strong>. You can play against the embedded Stockfish 16 engine, solve 200 tactical puzzles, play Pass &amp; Play on one device, and compete against nearby friends over local Wi-Fi LAN, temporary Hotspot, or direct peer-to-peer links without creating an account, signing in, or sharing an email address.</p>
+        <p>We do <strong>not</strong> operate any developer-owned backend servers, cloud databases, analytics dashboards, or remote player profiles, and we do not sell or rent personal information.</p>
+      </section>
+
+      <section id="on-device-data">
+        <h2>2. On-Device Data</h2>
+        <p>All gameplay and preference data created inside Chess Offline is stored strictly locally on your device inside app-private storage (and any file locations you explicitly select when importing or exporting PGN files):</p>
+        <ul>
+          <li><strong>Player Profile &amp; Preferences:</strong> Your chosen display name, avatar selection, board/camera view options, audio settings, time control defaults, and UI preferences.</li>
+          <li><strong>Saved Games Archive (<code>saved_games.json</code>):</strong> Completed matches, game metadata, moves, outcomes, and imported classic games saved for replay and review.</li>
+          <li><strong>Imported &amp; Exported PGN Files:</strong> Portable Game Notation (PGN) files that you voluntarily import into or export from the app.</li>
+          <li><strong>Puzzle Progress:</strong> Completion status and progress across the 200 built-in offline tactical puzzles.</li>
+          <li><strong>Cached PRO Entitlement:</strong> Local cache of your Google Play Billing purchase status so your ad-free and unlimited Stockfish analysis unlock remains available immediately offline.</li>
+        </ul>
+        <p>None of this local data is uploaded to developer servers. You can delete it at any time through Android&rsquo;s <strong>App Info &rarr; Storage &rarr; Clear Storage / Clear Data</strong> setting or by uninstalling the app. Note that standard Android device backup (controlled in your Android system settings) may back up app-private data to your own Google account if enabled on your device.</p>
+      </section>
+
+      <section id="permissions">
+        <h2>3. Offline Multiplayer &amp; Android Permissions</h2>
+        <p>To enable zero-internet multiplayer with nearby phones and tablets, Chess Offline requests only the Android OS permissions required for local discovery and direct peer-to-peer connection, alongside network access for Google AdMob (Free tier) and Google Play Billing:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Permission</th>
+                <th>Android Version</th>
+                <th>Purpose in Chess Offline</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>ACCESS_WIFI_STATE</code><br /><code>CHANGE_WIFI_STATE</code><br /><code>CHANGE_WIFI_MULTICAST_STATE</code></td>
+                <td>All supported</td>
+                <td>Discovers nearby players on the same local Wi-Fi network or mobile hotspot and manages local LAN/multicast game sessions.</td>
+              </tr>
+              <tr>
+                <td><code>NEARBY_WIFI_DEVICES</code><br /><em>(<code>neverForLocation</code>)</em></td>
+                <td>Android 13+ (API 33+)</td>
+                <td>Enables automatic offline Wi-Fi Direct / P2P hotspot discovery and connection without deriving physical location.</td>
+              </tr>
+              <tr>
+                <td><code>BLUETOOTH_ADVERTISE</code><br /><code>BLUETOOTH_SCAN</code> <em>(<code>neverForLocation</code>)</em><br /><code>BLUETOOTH_CONNECT</code></td>
+                <td>Android 12+ (API 31+)</td>
+                <td>Used strictly by Google Play Services Nearby Connections for short-range offline peer discovery and handshake; does not derive physical location.</td>
+              </tr>
+              <tr>
+                <td><code>BLUETOOTH</code><br /><code>BLUETOOTH_ADMIN</code></td>
+                <td>Android 11 &amp; below (API &le; 30)</td>
+                <td>Legacy equivalent required on older Android versions for short-range Nearby Connections peer discovery.</td>
+              </tr>
+              <tr>
+                <td><code>ACCESS_FINE_LOCATION</code><br /><code>ACCESS_COARSE_LOCATION</code></td>
+                <td>Required by Android OS for Wi-Fi Direct (&le; API 32) &amp; Nearby Connections</td>
+                <td>Required solely by the Android operating system and Google Play Services Nearby Connections to scan for nearby peer-to-peer radios during local match discovery.</td>
+              </tr>
+              <tr>
+                <td><code>INTERNET</code><br /><code>ACCESS_NETWORK_STATE</code></td>
+                <td>All supported</td>
+                <td>Checks connectivity and loads Google AdMob ads on the Free tier when online, and connects to Google Play for optional PRO purchases and license verification.</td>
+              </tr>
+              <tr>
+                <td><code>com.google.android.gms.permission.AD_ID</code></td>
+                <td>Android 13+ (merged by AdMob SDK)</td>
+                <td>Used exclusively by the Google Mobile Ads SDK (AdMob) on the Free tier to serve, cap, and measure advertisements.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>Strict Location Privacy Commitment:</strong> Location permissions are used <strong>exclusively in the foreground while actively searching for or hosting a local offline match</strong>. Chess Offline performs <strong>NO background location tracking</strong>, reads or stores <strong>NO GPS coordinates</strong>, never builds location histories, and sends <strong>NO location data</strong> to any developer server.</p>
+      </section>
+
+      <section id="advertising">
+        <h2>4. Advertising &mdash; Google AdMob</h2>
+        <p>The Free version of Chess Offline displays advertisements provided by <strong>Google AdMob</strong> (<code>com.google.android.gms:play-services-ads</code>) <strong>only when your device is connected to the internet</strong>. While offline, no ad requests are sent and gameplay continues seamlessly. Ad formats in the Free tier are:</p>
+        <ul>
+          <li><strong>Adaptive Banner Ad:</strong> Displayed at the bottom of supported menu/home screens when online.</li>
+          <li><strong>Native Media Ad:</strong> Displayed in designated lobby, game-over, Pass &amp; Play setup, and saved-games placements when online.</li>
+          <li><strong>Optional Rewarded Video Ad:</strong> Completely user-initiated; watching a rewarded video grants a temporary <strong>10-minute Unlimited Game Analysis pass</strong> without upgrading.</li>
+        </ul>
+        <p>To deliver, personalize (where permitted by law), frequency-cap, and measure ads, and to help prevent fraud and abuse, Google AdMob and its partner SDKs may collect and process:</p>
+        <ul>
+          <li><strong>Android Advertising ID (<code>AD_ID</code>)</strong> and app-set/device identifiers;</li>
+          <li><strong>IP address</strong>, which may be used to estimate approximate location (such as city or country);</li>
+          <li><strong>Device and app diagnostics</strong> (device model, OS version, crash/performance telemetry, SDK version);</li>
+          <li><strong>Ad interaction data</strong> (impressions, clicks, rewarded video completions, and view duration).</li>
+        </ul>
+        <p>This processing is governed by Google&rsquo;s own policies:</p>
+        <ul>
+          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
+          <li><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a></li>
+        </ul>
+        <p>You can reset or delete your Android Advertising ID and opt out of personalized advertising at any time on your device via <strong>Android Settings &rarr; Google &rarr; Ads</strong> (or <strong>Settings &rarr; Privacy &rarr; Ads</strong>, depending on your Android version and manufacturer).</p>
+      </section>
+
+      <section id="iap">
+        <h2>5. Optional In-App Purchase &mdash; Google Play Billing</h2>
+        <p>Chess Offline offers one optional, non-consumable, one-time in-app purchase processed securely through <strong>Google Play Billing</strong>:</p>
+        <ul>
+          <li><strong>Product:</strong> Chess Offline PRO Lifetime (SKU: <code>premium_analysis_lifetime</code>)</li>
+          <li><strong>Benefits:</strong> Permanently removes all advertisements (banner, native, and rewarded prompts) and unlocks unlimited offline Stockfish 16 game analysis.</li>
+        </ul>
+        <p>All payments, taxes, refunds, and purchase receipts are handled directly by Google Play under your Google account. Manuel Sintos <strong>never receives, views, or stores</strong> your credit card number, debit card, e-wallet, or banking details. Google Play only returns purchase entitlement status (purchased / pending / restored) so the app can unlock PRO features.</p>
+      </section>
+
+      <section id="security-retention">
+        <h2>6. Data Security &amp; Retention</h2>
+        <ul>
+          <li><strong>No Developer-Server Storage:</strong> Because we operate no backend servers, your chess games, PGNs, puzzle progress, and player settings are never stored on or transmitted to developer-controlled infrastructure.</li>
+          <li><strong>Direct Local Peer-to-Peer Matches:</strong> During offline multiplayer games, only the information needed to run the match &mdash; chess moves, clock states, match requests/results, and the player display names and avatar selections you choose &mdash; is transmitted directly between participating devices over your local Wi-Fi LAN, temporary hotspot, or Nearby Connections link.</li>
+          <li><strong>Retention &amp; Deletion:</strong> Local app data remains on your device for as long as you keep the app installed and can be permanently erased at any time via <strong>Clear Storage / Clear Data</strong> or uninstalling Chess Offline. Data collected independently by Google AdMob or Google Play Billing is retained and managed under Google&rsquo;s privacy policies and your Google account controls.</li>
+          <li><strong>Transport Security for Third-Party SDKs:</strong> Requests made by Google Mobile Ads SDK and Google Play Billing use industry-standard encrypted HTTPS connections managed by Google Play Services.</li>
+        </ul>
+      </section>
+
+      <section id="children">
+        <h2>7. Children's Privacy</h2>
+        <p>Chess Offline is intended for general audiences aged <strong>13 and older</strong>. We do not knowingly collect, solicit, or store personal information from children under 13 years of age. Because the app has no user accounts or developer servers, no personal profile data is collected by the developer.</p>
+        <p>If you are a parent or guardian and believe that a child under 13 has provided personal information or have questions about advertising/data handling, please contact us at <a href="mailto:manuelsintos21@gmail.com">manuelsintos21@gmail.com</a> so we can assist promptly.</p>
+      </section>
+
+      <section id="open-source">
+        <h2>8. Open-Source Engine Notice (Stockfish 16)</h2>
+        <p>Chess Offline bundles the <strong>Stockfish 16</strong> chess engine (compiled natively for Android) to power offline AI opponents and post-game move analysis. Stockfish runs <strong>100% locally on your device</strong> &mdash; board positions analyzed by the engine are never uploaded to any external server.</p>
+        <p>Stockfish is free software licensed under the <strong>GNU General Public License v3.0 (GPLv3)</strong>. The full GPLv3 license text is bundled directly inside the application (<code>STOCKFISH_GPLV3_LICENSE.txt</code>) and can be reviewed offline inside the app.</p>
+      </section>
+
+      <section id="changes-contact">
+        <h2>9. Changes to This Privacy Policy &amp; Contact</h2>
+        <p>We may update this Privacy Policy from time to time to reflect app updates, new Android OS permission requirements, or legal/regulatory changes. Any updates will be published at this URL with a revised Effective Date. Continuing to use Chess Offline after an update takes effect constitutes acceptance of the revised policy.</p>
+        <p>If you have any questions, privacy requests, or feedback regarding Chess Offline: WiFi &amp; Hotspot, please reach out directly:</p>
+
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span class="contact-label">Developer</span>
+            <span class="contact-value">Manuel Sintos<br />Quezon City, Metro Manila, Philippines</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Email</span>
+            <span class="contact-value"><a href="mailto:manuelsintos21@gmail.com">manuelsintos21@gmail.com</a></span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">App Website</span>
+            <span class="contact-value"><a href="https://manueel21.github.io/chess-offline/">manueel21.github.io/chess-offline</a></span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Developer Portfolio</span>
+            <span class="contact-value"><a href="https://manueel21.github.io/" target="_blank" rel="noopener noreferrer">manueel21.github.io</a></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="back-bar">
+        <a href="./index.html" class="btn btn-primary">&larr; Back to Chess Offline</a>
+        <a href="https://manueel21.github.io/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Visit Manuel Sintos Portfolio</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; <span id="year">2026</span> Manuel Sintos. Chess Offline: WiFi &amp; Hotspot (<code>com.chessoffline.app</code>).</div>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        <a href="mailto:manuelsintos21@gmail.com">Contact</a>
+        <a href="https://manueel21.github.io/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.getElementById("themeToggle");
+      const icon = document.getElementById("themeIcon");
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
+
+      const sunSvg = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+      const moonSvg = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        if (icon) icon.innerHTML = theme === "dark" ? sunSvg : moonSvg;
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#081b11" : "#f4f6f1");
+        try { localStorage.setItem("ms-theme", theme); } catch (e) {}
+      }
+
+      let saved = null;
+      try { saved = localStorage.getItem("ms-theme"); } catch (e) {}
+      applyTheme(saved === "light" || saved === "dark" ? saved : "dark");
+
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        });
+      }
+
+      const progressBar = document.getElementById("scrollProgress");
+      const header = document.querySelector(".site-header");
+      let scrollTicking = false;
+      function updateScrollUI() {
+        const y = window.scrollY || document.documentElement.scrollTop || 0;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (progressBar) {
+          progressBar.style.transform = "scaleX(" + Math.min(1, Math.max(0, y / max)) + ")";
+        }
+        if (header) {
+          header.classList.toggle("scrolled", y > 8);
+        }
+        scrollTicking = false;
+      }
+      window.addEventListener("scroll", function () {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollUI);
+        }
+      }, { passive: true });
+      updateScrollUI();
+    })();
+  </script>
+</body>
+</html>
