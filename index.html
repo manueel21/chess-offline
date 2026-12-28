@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess Offline: WiFi &amp; Hotspot — Official Website | Manuel Sintos</title>
+  <meta name="description" content="Play sculpted 3D chess anywhere with zero internet required. Wi-Fi LAN, Direct P2P &amp; Hotspot multiplayer, Pass &amp; Play, Stockfish 16 AI (600–3150+ ELO), 200 tactical puzzles, and deep offline game analysis." />
+  <meta name="author" content="Manuel Sintos" />
+  <meta name="theme-color" content="#081b11" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Chess Offline: WiFi &amp; Hotspot" />
+  <meta property="og:description" content="Sculpted 3D Staunton chess for Android with offline Wi-Fi LAN, P2P Hotspot multiplayer, Stockfish 16 AI, 200 puzzles, and PGN game analysis." />
+  <meta property="og:url" content="https://manueel21.github.io/chess-offline/" />
+  <meta property="og:image" content="https://manueel21.github.io/chess-offline/feature-graphic.png" />
+
+  <link rel="icon" type="image/png" href="./app-icon.png" />
+
+  <style>
+    :root {
+      --bg: #081b11;
+      --bg-deep: #05120b;
+      --bg-elevated: #0b2316;
+      --card: #0e2c1c;
+      --card-alt: #133824;
+      --border: rgba(212, 166, 74, 0.22);
+      --border-strong: rgba(242, 201, 107, 0.48);
+      --gold: #f2c96b;
+      --gold-deep: #d4a64a;
+      --gold-soft: rgba(242, 201, 107, 0.12);
+      --gold-border: rgba(242, 201, 107, 0.38);
+      --gold-text: #f2c96b;
+      --emerald-accent: #38c179;
+      --text: #f4f1e6;
+      --text-secondary: #cfd9d1;
+      --text-muted: #93a69a;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      --shadow-sm: 0 12px 28px rgba(0, 0, 0, 0.34);
+      --glow:
+        radial-gradient(ellipse 80% 520px at 50% -80px, rgba(35, 118, 70, 0.4), transparent 68%),
+        radial-gradient(circle at 18% 18%, rgba(242, 201, 107, 0.1), transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(56, 193, 121, 0.1), transparent 42%);
+      --nav-bg: rgba(8, 27, 17, 0.84);
+      --board-tile: rgba(242, 201, 107, 0.03);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f6f1;
+      --bg-deep: #e8ede3;
+      --bg-elevated: #ffffff;
+      --card: #ffffff;
+      --card-alt: #eef3ed;
+      --border: rgba(15, 62, 37, 0.14);
+      --border-strong: rgba(154, 111, 24, 0.42);
+      --gold: #b07d1b;
+      --gold-deep: #8c6111;
+      --gold-soft: rgba(176, 125, 27, 0.1);
+      --gold-border: rgba(176, 125, 27, 0.34);
+      --gold-text: #8c6111;
+      --emerald-accent: #146c3f;
+      --text: #0d2417;
+      --text-secondary: #2e4538;
+      --text-muted: #52695b;
+      --shadow: 0 20px 44px rgba(8, 27, 17, 0.1);
+      --shadow-sm: 0 8px 20px rgba(8, 27, 17, 0.07);
+      --glow:
+        radial-gradient(ellipse 75% 440px at 50% -60px, rgba(20, 108, 63, 0.14), transparent 65%),
+        radial-gradient(circle at 84% 12%, rgba(176, 125, 27, 0.09), transparent 42%);
+      --nav-bg: rgba(244, 246, 241, 0.88);
+      --board-tile: rgba(15, 62, 37, 0.025);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--glow);
+      background-repeat: no-repeat;
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a { color: var(--gold-text); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: var(--text);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 80;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--emerald-accent));
+      pointer-events: none;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .site-header.scrolled {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.34);
+      border-bottom-color: var(--border-strong);
+    }
+
+    html[data-theme="light"] .site-header.scrolled {
+      box-shadow: 0 8px 24px rgba(8, 27, 17, 0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .brand:hover { text-decoration: none; }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--gold-border);
+      object-fit: cover;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a { color: var(--text-secondary); transition: color 0.18s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold-text); text-decoration: none; }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--gold-text);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--gold-border);
+      background: var(--card-alt);
+      transform: translateY(-1px);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 44px;
+      text-align: center;
+      position: relative;
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero-emblem {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      border: 2px solid var(--gold-border);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.44), 0 0 0 6px rgba(242, 201, 107, 0.08);
+      margin-bottom: 20px;
+      object-fit: cover;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-accent);
+      box-shadow: 0 0 0 3px rgba(56, 193, 121, 0.25);
+    }
+
+    h1 {
+      margin: 0 auto 14px;
+      max-width: 780px;
+      font-size: clamp(2.15rem, 5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: var(--text);
+    }
+
+    h1 .gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      margin: 0 auto 28px;
+      max-width: 660px;
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: var(--text-secondary);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: 13px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn:hover { text-decoration: none; transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+      color: #091d12;
+      box-shadow: 0 12px 28px rgba(212, 166, 74, 0.28);
+    }
+
+    html[data-theme="light"] .btn-primary { color: #ffffff; }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover { background: var(--card-alt); }
+
+    .banner-frame {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(242, 201, 107, 0.34), rgba(14, 44, 28, 0.8), rgba(212, 166, 74, 0.22));
+      box-shadow: var(--shadow);
+    }
+
+    .banner-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+    }
+
+    /* Quick stats strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 34px auto 0;
+      max-width: 980px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 14px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold-text);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 58px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 34px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      letter-spacing: -0.028em;
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      background: var(--card-alt);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-text);
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    /* Privacy & PRO panel */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel-gold {
+      border-color: var(--border-strong);
+      background: linear-gradient(160deg, var(--card-alt), var(--card));
+    }
+
+    .panel h3 {
+      margin: 0 0 10px;
+      font-size: 1.32rem;
+      letter-spacing: -0.02em;
+    }
+
+    .panel p {
+      margin: 0 0 16px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+      display: grid;
+      gap: 9px;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .check-mark {
+      color: var(--gold-text);
+      font-weight: 800;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 34px 0 44px;
+      color: var(--text-muted);
+      font-size: 0.89rem;
+      background: var(--bg-deep);
+      margin-top: 26px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a { color: var(--text-muted); }
+    .footer-links a:hover { color: var(--gold-text); text-decoration: none; }
+
+    @media (max-width: 920px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .split-grid { grid-template-columns: 1fr; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 44px 0 30px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .section { padding: 40px 0; }
+      .panel { padding: 24px 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .scroll-progress { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand" aria-label="Chess Offline Home">
+        <img src="./app-icon.png" alt="Chess Offline icon" class="brand-icon" />
+        <span>Chess Offline</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html" class="active">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        <a href="https://manueel21.github.io/" target="_blank" rel="noopener noreferrer">Manuel Sintos</a>
+      </nav>
+
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <img src="./app-icon.png" alt="Chess Offline: WiFi &amp; Hotspot Crown Medallion" class="hero-emblem" />
+        <div>
+          <span class="pill"><span class="pill-dot" aria-hidden="true"></span>Android &bull; 100% Offline Play</span>
+        </div>
+        <h1>Chess Offline:<br /><span class="gold">WiFi &amp; Hotspot</span></h1>
+        <p class="hero-subtitle">A luxury sculpted 3D Staunton chess experience for Android. Challenge friends directly over local Wi-Fi LAN, temporary P2P hotspot, or Pass &amp; Play &mdash; or train offline with Stockfish 16 AI, 200 tactical puzzles, and full PGN game analysis.</p>
+
+        <div class="cta-row">
+          <a href="./privacy-policy.html" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Read Privacy Policy
+          </a>
+          <a href="#features" class="btn btn-secondary">Explore Features</a>
+          <a href="https://manueel21.github.io/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Manuel Sintos Portfolio &rarr;</a>
+        </div>
+
+        <div class="banner-frame">
+          <img src="./feature-graphic.png" alt="Chess Offline: WiFi &amp; Hotspot feature graphic showcasing sculpted 3D Staunton chess board" class="banner-img" />
+        </div>
+
+        <div class="stats-strip" aria-label="App highlights">
+          <div class="stat-card">
+            <div class="stat-value">0</div>
+            <div class="stat-label">Accounts or Servers</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">600&ndash;3150+</div>
+            <div class="stat-label">Stockfish 16 AI ELO</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">200</div>
+            <div class="stat-label">Tactical Puzzles</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">3D</div>
+            <div class="stat-label">Staunton Board</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Built For Real Play</div>
+          <h2>Everything You Need on the Board &mdash; No Internet Required</h2>
+          <p class="section-desc">Designed for fast, reliable matches on commutes, flights, classrooms, and game nights with zero sign-ups.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
+            </div>
+            <h3>Offline Wi-Fi LAN, P2P &amp; Hotspot</h3>
+            <p>Auto-discover nearby players on the same Wi-Fi network or pair directly over a temporary offline hotspot / Nearby link with live clocks and rematches.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+            <h3>Pass &amp; Play</h3>
+            <p>Share a single phone or tablet for classic local 2-player matches with custom player names, chess timers, and optional automatic board flipping.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            </div>
+            <h3>Sculpted 3D Staunton Board</h3>
+            <p>Responsive 3D Staunton pieces, crisp animations, legal-move dots, capture rings, tactile sound effects, drag-or-tap controls, and adjustable camera angles.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+            </div>
+            <h3>Stockfish 16 AI (600&ndash;3150+ ELO)</h3>
+            <p>Embedded native Stockfish 16 engine running 100% locally offline across skill tiers from Beginner to Grandmaster, complete with custom time controls and practice assists.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+            </div>
+            <h3>200 Tactical Puzzles</h3>
+            <p>Sharpen calculation offline across Beginner, Intermediate, Advanced, and Master puzzle packs with built-in hints, instant resets, and local progress tracking.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            </div>
+            <h3>Game Analysis &amp; PGN Archive</h3>
+            <p>Review saved matches and imported Classic GM games with Stockfish evaluation bars, accuracy scores, move badges, best-move engine arrows, and PGN import/export.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="privacy">
+      <div class="container">
+        <div class="split-grid">
+          <div class="panel">
+            <div>
+              <div class="section-eyebrow">Local-First Privacy</div>
+              <h3>Your Matches Stay on Your Device</h3>
+              <p>Chess Offline is built with transparency and minimal permissions. Read the complete, Google Play &amp; AdMob compliant Privacy Policy covering local storage, nearby discovery permissions, and optional ads.</p>
+              <ul class="check-list">
+                <li><span class="check-mark">&#10003;</span><span>No user accounts, sign-ups, or developer-owned backend servers.</span></li>
+                <li><span class="check-mark">&#10003;</span><span>Foreground-only nearby radio discovery &mdash; zero background tracking or GPS storage.</span></li>
+                <li><span class="check-mark">&#10003;</span><span>Package ID: <code>com.chessoffline.app</code> &bull; Stockfish 16 under GNU GPLv3.</span></li>
+              </ul>
+            </div>
+            <div>
+              <a href="./privacy-policy.html" class="btn btn-primary">Open Privacy Policy &rarr;</a>
+            </div>
+          </div>
+
+          <div class="panel panel-gold">
+            <div>
+              <div class="section-eyebrow">Optional Upgrade</div>
+              <h3>Chess Offline PRO Lifetime</h3>
+              <p>Play completely free with optional online ads (plus rewarded 10-minute analysis passes), or unlock lifetime PRO with a single one-time purchase through Google Play Billing.</p>
+              <ul class="check-list">
+                <li><span class="check-mark">&#9733;</span><span>Removes all banner, native, and rewarded ads permanently.</span></li>
+                <li><span class="check-mark">&#9733;</span><span>Unlimited offline Stockfish 16 post-game analysis.</span></li>
+                <li><span class="check-mark">&#9733;</span><span>One-time Google Play purchase (<code>premium_analysis_lifetime</code>) &mdash; no subscription.</span></li>
+              </ul>
+            </div>
+            <div>
+              <a href="mailto:manuelsintos21@gmail.com" class="btn btn-secondary">Support: manuelsintos21@gmail.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; <span id="year">2026</span> Manuel Sintos &bull; Quezon City, Metro Manila, Philippines.</div>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        <a href="mailto:manuelsintos21@gmail.com">Contact</a>
+        <a href="https://manueel21.github.io/" target="_blank" rel="noopener noreferrer">Manuel Sintos Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.getElementById("themeToggle");
+      const icon = document.getElementById("themeIcon");
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
+
+      const sunSvg = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+      const moonSvg = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        if (icon) icon.innerHTML = theme === "dark" ? sunSvg : moonSvg;
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#081b11" : "#f4f6f1");
+        try { localStorage.setItem("ms-theme", theme); } catch (e) {}
+      }
+
+      let saved = null;
+      try { saved = localStorage.getItem("ms-theme"); } catch (e) {}
+      applyTheme(saved === "light" || saved === "dark" ? saved : "dark");
+
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        });
+      }
+
+      const progressBar = document.getElementById("scrollProgress");
+      const header = document.querySelector(".site-header");
+      let scrollTicking = false;
+      function updateScrollUI() {
+        const y = window.scrollY || document.documentElement.scrollTop || 0;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (progressBar) {
+          progressBar.style.transform = "scaleX(" + Math.min(1, Math.max(0, y / max)) + ")";
+        }
+        if (header) {
+          header.classList.toggle("scrolled", y > 8);
+        }
+        scrollTicking = false;
+      }
+      window.addEventListener("scroll", function () {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollUI);
+        }
+      }, { passive: true });
+      updateScrollUI();
+    })();
+  </script>
+</body>
+</html>
