@@ -13,7 +13,7 @@ Official website and Privacy Policy for **Chess Offline: WiFi & Hotspot** (`com.
 - Offline Wi-Fi LAN, Direct P2P & Temporary Hotspot multiplayer
 - Local Pass & Play with custom names, timers, and automatic board flip
 - Sculpted 3D Staunton board with smooth animations and sound effects
-- Embedded **Stockfish 16** AI (600–3150+ ELO) running 100% locally under GNU GPLv3
+- Embedded **Stockfish 16** AI (600-3150+ ELO) running 100% locally under GNU GPLv3
 - 200 offline tactical puzzles across 4 difficulty tiers
 - Stockfish post-game analysis, PGN import/export, and Classic GM games archive
 
