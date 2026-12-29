@@ -328,6 +328,161 @@
       border-radius: 16px;
     }
 
+    /* Promotional slideshow carousel */
+    .promo-showcase {
+      max-width: 980px;
+      margin: 0 auto;
+      outline: none;
+    }
+
+    .carousel-viewport {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-deep);
+      touch-action: pan-y;
+    }
+
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+    }
+
+    .carousel-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(242, 201, 107, 0.5);
+      background: rgba(5, 18, 11, 0.72);
+      color: #f4f1e6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      z-index: 3;
+    }
+
+    .carousel-nav:hover,
+    .carousel-nav:focus-visible {
+      background: rgba(14, 44, 28, 0.92);
+      border-color: rgba(242, 201, 107, 0.9);
+      transform: translateY(-50%) scale(1.06);
+      outline: none;
+    }
+
+    .carousel-nav.prev { left: 14px; }
+    .carousel-nav.next { right: 14px; }
+
+    .carousel-counter {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(5, 18, 11, 0.72);
+      border: 1px solid rgba(242, 201, 107, 0.4);
+      color: #f4f1e6;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .carousel-controls {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .carousel-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 0;
+      padding: 0;
+      background: var(--text-muted);
+      opacity: 0.45;
+      cursor: pointer;
+      transition: width 0.25s ease, background-color 0.25s ease, opacity 0.25s ease;
+    }
+
+    .carousel-dot:hover,
+    .carousel-dot:focus-visible {
+      opacity: 0.85;
+      background: var(--gold-text);
+      outline: none;
+    }
+
+    .carousel-dot.is-active {
+      width: 28px;
+      opacity: 1;
+      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+    }
+
+    .carousel-pause {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--gold-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .carousel-pause:hover,
+    .carousel-pause:focus-visible {
+      border-color: var(--gold-border);
+      background: var(--card-alt);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
     /* Quick stats strip */
     .stats-strip {
       display: grid;
@@ -539,6 +694,13 @@
       .features-grid { grid-template-columns: 1fr; }
       .section { padding: 40px 0; }
       .panel { padding: 24px 20px; }
+      .carousel-nav { width: 34px; height: 34px; }
+      .carousel-nav.prev { left: 8px; }
+      .carousel-nav.next { right: 8px; }
+      .carousel-counter { top: 8px; right: 8px; font-size: 0.7rem; padding: 3px 8px; }
+      .carousel-dots { gap: 7px; padding: 8px 12px; }
+      .carousel-dot { width: 8px; height: 8px; }
+      .carousel-dot.is-active { width: 22px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -563,6 +725,7 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="./index.html" class="active">Overview</a>
+        <a href="#showcase">Gallery</a>
         <a href="#features">Features</a>
         <a href="#privacy">Privacy</a>
         <a href="./privacy-policy.html">Privacy Policy</a>
@@ -597,8 +760,69 @@
           <a href="https://manueel21.github.io/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Manuel Sintos Portfolio &rarr;</a>
         </div>
 
-        <div class="banner-frame">
-          <img src="./feature-graphic.png" alt="Chess Offline: WiFi &amp; Hotspot feature graphic showcasing sculpted 3D Staunton chess board" class="banner-img" />
+        <div class="promo-showcase" id="showcase" role="region" aria-roledescription="carousel" aria-label="Chess Offline promotional screenshots" tabindex="0">
+          <div class="banner-frame">
+            <div class="carousel-viewport" id="carouselViewport">
+              <div class="carousel-track" id="carouselTrack">
+                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 8">
+                  <img src="./promos/promo-01-offline-chess.png" alt="Chess Offline — 100% Offline 3D Chess Home Screen" />
+                </div>
+                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 8">
+                  <img src="./promos/promo-02-p2p-lan-hotspot.png" alt="Chess Offline — Instant P2P, Wi-Fi LAN &amp; Hotspot Multiplayer" loading="lazy" />
+                </div>
+                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 8">
+                  <img src="./promos/promo-03-3d-gameplay.png" alt="Chess Offline — 5 Luxury 3D Board Themes &amp; Sculpted Staunton Pieces" loading="lazy" />
+                </div>
+                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 8">
+                  <img src="./promos/promo-04-stockfish-ai.png" alt="Chess Offline — Stockfish 19 NNUE AI from 600 to 3600+ ELO" loading="lazy" />
+                </div>
+                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 of 8">
+                  <img src="./promos/promo-05-pass-and-play.png" alt="Chess Offline — Local 2-Player Pass &amp; Play on One Device" loading="lazy" />
+                </div>
+                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="6 of 8">
+                  <img src="./promos/promo-06-400-puzzles.png" alt="Chess Offline — 400 Offline Tactical Chess Puzzles" loading="lazy" />
+                </div>
+                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="7 of 8">
+                  <img src="./promos/promo-07-game-analysis.png" alt="Chess Offline — Stockfish 19 Deep Engine Analysis &amp; Smart Arrows" loading="lazy" />
+                </div>
+                <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="8 of 8">
+                  <img src="./promos/promo-08-saved-games-pgn.png" alt="Chess Offline — Saved Games, PGN Import &amp; Classic GM Matches" loading="lazy" />
+                </div>
+              </div>
+
+              <button class="carousel-nav prev" id="carouselPrev" type="button" aria-label="Previous image">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <button class="carousel-nav next" id="carouselNext" type="button" aria-label="Next image">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+
+              <div class="carousel-counter" id="carouselCounter" aria-live="polite">1 / 8</div>
+            </div>
+          </div>
+
+          <div class="carousel-controls">
+            <div class="carousel-dots" id="carouselDots" aria-label="Choose promotional image">
+              <button class="carousel-dot is-active" type="button" data-slide="0" aria-label="Show slide 1: 100% Offline 3D Chess" aria-pressed="true"></button>
+              <button class="carousel-dot" type="button" data-slide="1" aria-label="Show slide 2: P2P, Wi-Fi LAN &amp; Hotspot" aria-pressed="false"></button>
+              <button class="carousel-dot" type="button" data-slide="2" aria-label="Show slide 3: 5 Luxury 3D Board Themes" aria-pressed="false"></button>
+              <button class="carousel-dot" type="button" data-slide="3" aria-label="Show slide 4: Stockfish 19 NNUE AI" aria-pressed="false"></button>
+              <button class="carousel-dot" type="button" data-slide="4" aria-label="Show slide 5: Local Pass &amp; Play" aria-pressed="false"></button>
+              <button class="carousel-dot" type="button" data-slide="5" aria-label="Show slide 6: 400 Offline Puzzles" aria-pressed="false"></button>
+              <button class="carousel-dot" type="button" data-slide="6" aria-label="Show slide 7: Stockfish 19 Game Analysis" aria-pressed="false"></button>
+              <button class="carousel-dot" type="button" data-slide="7" aria-label="Show slide 8: Saved Games &amp; PGN" aria-pressed="false"></button>
+            </div>
+            <button class="carousel-pause" id="carouselToggle" type="button" aria-label="Pause slideshow" title="Pause slideshow" aria-pressed="false">
+              <svg id="carouselToggleIcon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+              </svg>
+            </button>
+          </div>
         </div>
 
         <div class="stats-strip" aria-label="App highlights">
@@ -784,6 +1008,155 @@
         }
       }, { passive: true });
       updateScrollUI();
+
+      // Automatic promotional image slideshow with dot navigation
+      const showcase = document.getElementById("showcase");
+      const viewport = document.getElementById("carouselViewport");
+      const track = document.getElementById("carouselTrack");
+      const prevBtn = document.getElementById("carouselPrev");
+      const nextBtn = document.getElementById("carouselNext");
+      const counter = document.getElementById("carouselCounter");
+      const toggleBtn = document.getElementById("carouselToggle");
+      const toggleIcon = document.getElementById("carouselToggleIcon");
+      const dots = Array.from(document.querySelectorAll("#carouselDots .carousel-dot"));
+
+      if (showcase && track && dots.length > 0) {
+        const total = dots.length;
+        const intervalMs = 4500;
+        const pauseSvg = '<rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect>';
+        const playSvg = '<polygon points="6,4 20,12 6,20"></polygon>';
+        const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        let current = 0;
+        let timerId = null;
+        let userPaused = Boolean(prefersReduced);
+        let hovered = false;
+        let focused = false;
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        function updateToggleUI() {
+          if (!toggleBtn || !toggleIcon) return;
+          toggleBtn.setAttribute("aria-pressed", userPaused ? "true" : "false");
+          toggleBtn.setAttribute("aria-label", userPaused ? "Play slideshow" : "Pause slideshow");
+          toggleBtn.setAttribute("title", userPaused ? "Play slideshow" : "Pause slideshow");
+          toggleIcon.innerHTML = userPaused ? playSvg : pauseSvg;
+        }
+
+        function stopTimer() {
+          if (timerId !== null) {
+            clearInterval(timerId);
+            timerId = null;
+          }
+        }
+
+        function startTimer() {
+          stopTimer();
+          if (userPaused || hovered || focused || document.hidden) return;
+          timerId = setInterval(function () {
+            goTo(current + 1, false);
+          }, intervalMs);
+        }
+
+        function goTo(index, resetTimer) {
+          current = ((index % total) + total) % total;
+          track.style.transform = "translateX(-" + (current * 100) + "%)";
+          dots.forEach(function (dot, i) {
+            const active = i === current;
+            dot.classList.toggle("is-active", active);
+            dot.setAttribute("aria-pressed", active ? "true" : "false");
+            if (active) {
+              dot.setAttribute("aria-current", "true");
+            } else {
+              dot.removeAttribute("aria-current");
+            }
+          });
+          if (counter) {
+            counter.textContent = (current + 1) + " / " + total;
+          }
+          if (resetTimer) startTimer();
+        }
+
+        dots.forEach(function (dot, i) {
+          dot.addEventListener("click", function () {
+            goTo(i, true);
+          });
+        });
+
+        if (prevBtn) {
+          prevBtn.addEventListener("click", function () {
+            goTo(current - 1, true);
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener("click", function () {
+            goTo(current + 1, true);
+          });
+        }
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", function () {
+            userPaused = !userPaused;
+            updateToggleUI();
+            if (userPaused) stopTimer();
+            else startTimer();
+          });
+        }
+
+        showcase.addEventListener("mouseenter", function () {
+          hovered = true;
+          stopTimer();
+        });
+        showcase.addEventListener("mouseleave", function () {
+          hovered = false;
+          startTimer();
+        });
+        showcase.addEventListener("focusin", function () {
+          focused = true;
+          stopTimer();
+        });
+        showcase.addEventListener("focusout", function () {
+          setTimeout(function () {
+            if (!showcase.contains(document.activeElement)) {
+              focused = false;
+              startTimer();
+            }
+          }, 0);
+        });
+        showcase.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            goTo(current - 1, true);
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            goTo(current + 1, true);
+          }
+        });
+
+        if (viewport) {
+          viewport.addEventListener("touchstart", function (e) {
+            if (!e.touches || !e.touches.length) return;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+          }, { passive: true });
+          viewport.addEventListener("touchend", function (e) {
+            if (!e.changedTouches || !e.changedTouches.length) return;
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+              goTo(dx < 0 ? current + 1 : current - 1, true);
+            }
+          }, { passive: true });
+        }
+
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) stopTimer();
+          else startTimer();
+        });
+
+        updateToggleUI();
+        goTo(0, false);
+        startTimer();
+      }
     })();
   </script>
 </body>

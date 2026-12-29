@@ -17,6 +17,11 @@ Official website and Privacy Policy for **Chess Offline: WiFi & Hotspot** (`com.
 - 400 offline tactical puzzles across 6 difficulty tiers (Beginner, Intermediate, Advanced, Master, Grand Master & Super Grand Master; Mate-in-1 to Mate-in-5)
 - Stockfish 19 post-game analysis with smarter best-move & alternative arrows, interactive Pawn Promotion Picker (Q, R, B, N), PGN import/export, and Classic GM games archive
 
+## Promotional Gallery
+
+- `promos/` contains all 8 v1.1.0 promotional screenshots (`promo-01-offline-chess.png` through `promo-08-saved-games-pgn.png`) featured in the landing page's automatic slideshow with dot navigation.
+- `feature-graphic.png` is preserved for Open Graph / social link previews.
+
 ## Contact
 
 - Developer: Manuel Sintos
