@@ -1,6 +1,6 @@
 # Chess Offline: WiFi & Hotspot
 
-Official website and Privacy Policy for **Chess Offline: WiFi & Hotspot** (`com.chessoffline.app`) for Android by **Manuel Sintos**.
+Official website and Privacy Policy for **Chess Offline: WiFi & Hotspot** (`com.chessoffline.app`, `v1.1.0`) for Android by **Manuel Sintos**.
 
 ## Live Links
 
@@ -12,10 +12,10 @@ Official website and Privacy Policy for **Chess Offline: WiFi & Hotspot** (`com.
 
 - Offline Wi-Fi LAN, Direct P2P & Temporary Hotspot multiplayer
 - Local Pass & Play with custom names, timers, and automatic board flip
-- Sculpted 3D Staunton board with smooth animations and sound effects
-- Embedded **Stockfish 16** AI (600-3150+ ELO) running 100% locally under GNU GPLv3
-- 200 offline tactical puzzles across 4 difficulty tiers
-- Stockfish post-game analysis, PGN import/export, and Classic GM games archive
+- Sculpted 3D Staunton board with 5 free 3D board themes (Classic Emerald, Royal Walnut & Maple, Obsidian & Brushed Gold, Carrara Marble, and Midnight Slate), smooth animations, and sound effects
+- Embedded **Stockfish 19** (NNUE) AI (8 difficulty levels, 600–3600+ ELO) running 100% locally under GNU GPLv3
+- 400 offline tactical puzzles across 6 difficulty tiers (Beginner, Intermediate, Advanced, Master, Grand Master & Super Grand Master; Mate-in-1 to Mate-in-5)
+- Stockfish 19 post-game analysis with smarter best-move & alternative arrows, interactive Pawn Promotion Picker (Q, R, B, N), PGN import/export, and Classic GM games archive
 
 ## Contact
 
