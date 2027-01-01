@@ -1,6 +1,6 @@
 # Chess Offline: WiFi & Hotspot
 
-Official website and Privacy Policy for **Chess Offline: WiFi & Hotspot** (`com.chessoffline.app`, `v1.1.5`) for Android by **Manuel Sintos**.
+Official website and Privacy Policy for **Chess Offline: WiFi & Hotspot** (`com.chessoffline.app`) for Android by **Manuel Sintos**.
 
 ## Live Links
 
@@ -21,7 +21,7 @@ Official website and Privacy Policy for **Chess Offline: WiFi & Hotspot** (`com.
 
 ## Promotional Gallery
 
-- `promos/` contains all 8 v1.1.5 promotional screenshots (`promo-01-offline-chess.png` through `promo-08-saved-games-pgn.png`) featured in the landing page's automatic slideshow with dot navigation.
+- `promos/` contains all 8 promotional screenshots (`promo-01-offline-chess.png` through `promo-08-saved-games-pgn.png`) featured in the landing page's automatic slideshow with dot navigation.
 - `feature-graphic.png` is preserved for Open Graph / social link previews.
 
 ## Contact
