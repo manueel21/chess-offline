@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chess Offline: WiFi &amp; Hotspot - Official Website | Manuel Sintos</title>
-  <meta name="description" content="Chess Offline: Play sculpted 3D chess anywhere with zero internet required. Wi-Fi LAN, Direct P2P &amp; Hotspot multiplayer, Pass &amp; Play, Stockfish 19 (NNUE) AI (600-3600+ ELO, Random army default), 400 tactical puzzles, 5 free 3D board themes, faster depth-14 Game Review, Engine Line, 3,865+ ECO openings, and Saved Games PGN archive." />
+  <meta name="description" content="Chess Offline: Play sculpted 3D chess anywhere with zero internet required. Wi-Fi LAN, Direct P2P &amp; Hotspot multiplayer, Pass &amp; Play, Stockfish 19 (NNUE) AI (600-3600+ ELO, Random army default), 400 tactical puzzles, 5 free 3D board themes, 3D Custom Setup Board Editor, faster depth-14 Game Review, Engine Line, 3,865+ ECO openings, and Saved Games PGN archive." />
   <meta name="author" content="Manuel Sintos" />
   <meta name="theme-color" content="#081b11" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Chess Offline: WiFi &amp; Hotspot" />
-  <meta property="og:description" content="Sculpted 3D Staunton chess for Android with 5 free 3D board themes, offline Wi-Fi LAN, P2P Hotspot multiplayer, Stockfish 19 (NNUE) AI (600-3600+ ELO, Random army default), 400 tactical puzzles across 6 tiers, faster depth-14 Game Review, Engine Line &amp; 3,865+ ECO openings." />
+  <meta property="og:description" content="Sculpted 3D Staunton chess for Android with 5 free 3D board themes, offline Wi-Fi LAN, P2P Hotspot multiplayer, Stockfish 19 (NNUE) AI (600-3600+ ELO, Random army default), 400 tactical puzzles across 6 tiers, 3D Custom Setup Board Editor, faster depth-14 Game Review, Engine Line &amp; 3,865+ ECO openings." />
   <meta property="og:url" content="https://manueel21.github.io/chess-offline/" />
   <meta property="og:image" content="https://manueel21.github.io/chess-offline/feature-graphic.png" />
 
@@ -776,6 +776,86 @@
       }
       .scroll-progress { display: none; }
     }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pill-row .pill {
+      margin-bottom: 0;
+    }
+
+    .pill-amber {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    html[data-theme="light"] .pill-amber {
+      background: #fef3c7;
+      border-color: #d97706;
+      color: #92400e;
+    }
+
+    .pill-amber .pill-dot {
+      background: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+    }
+
+    .closed-testing-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      max-width: 780px;
+      margin: -18px auto 36px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #f8e7b9;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      text-align: left;
+    }
+
+    html[data-theme="light"] .closed-testing-notice {
+      background: #fffbeb;
+      border-color: #d97706;
+      color: #78350f;
+    }
+
+    .closed-testing-notice strong {
+      color: #fcd34d;
+    }
+
+    html[data-theme="light"] .closed-testing-notice strong {
+      color: #92400e;
+    }
+
+    .closed-testing-notice a {
+      color: inherit;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .closed-testing-icon {
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      color: #f59e0b;
+    }
+
+    .panel-note {
+      margin: 10px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
@@ -799,11 +879,11 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="https://play.google.com/store/apps/details?id=com.chessoffline.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nav-play-btn" aria-label="Download Chess Offline on Google Play">
+        <a href="https://play.google.com/store/apps/details?id=com.chessoffline.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nav-play-btn" title="Currently in Google Play Closed Testing — clicking this link will not open a public listing unless you are an invited tester." aria-label="Chess Offline on Google Play (Closed Testing — invited testers only)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.224-.998.61-1.336zm1.584-.803l11.21 6.38-2.81 2.81L5.194 1.01zm12.46 7.092l2.987 1.7c1.08.615 1.08 2.18 0 2.794l-2.987 1.7-3.09-3.097 3.09-3.097zM13.594 13.8l2.81 2.81-11.21 6.38L13.594 13.8z"/>
           </svg>
-          <span>Google Play</span>
+          <span>Google Play (Closed Test)</span>
         </a>
 
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
@@ -820,18 +900,19 @@
     <section class="hero">
       <div class="container">
         <img src="./app-icon.png" alt="Chess Offline: WiFi &amp; Hotspot Crown Medallion" class="hero-emblem" />
-        <div>
+        <div class="pill-row">
           <span class="pill"><span class="pill-dot" aria-hidden="true"></span>Android &bull; 100% Offline Play</span>
+          <span class="pill pill-amber"><span class="pill-dot" aria-hidden="true"></span>Google Play Closed Testing</span>
         </div>
         <h1>Chess Offline:<br /><span class="gold">WiFi &amp; Hotspot</span></h1>
-        <p class="hero-subtitle">A luxury sculpted 3D Staunton chess experience for Android. Challenge friends directly over local Wi-Fi LAN, temporary P2P hotspot, or Pass &amp; Play, or train offline with Stockfish 19 (NNUE) AI (600-3600+ ELO, Random army default), 400 tactical puzzles across 6 tiers, 5 free 3D board themes, faster depth-14 Game Review with Engine Line &amp; 3,865+ ECO openings, and a clean Saved Games PGN archive.</p>
+        <p class="hero-subtitle">A luxury sculpted 3D Staunton chess experience for Android. Challenge friends directly over local Wi-Fi LAN, temporary P2P hotspot, or Pass &amp; Play, or train offline with Stockfish 19 (NNUE) AI (600-3600+ ELO, Random army default), 400 tactical puzzles across 6 tiers, 5 free 3D board themes, a 3D Custom Setup Board Editor, faster depth-14 Game Review with Engine Line &amp; 3,865+ ECO openings, and a clean Saved Games PGN archive.</p>
 
         <div class="cta-row">
-          <a href="https://play.google.com/store/apps/details?id=com.chessoffline.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <a href="https://play.google.com/store/apps/details?id=com.chessoffline.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary" title="Currently in Google Play Closed Testing — clicking this link will not open a public listing unless you are an invited tester.">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.224-.998.61-1.336zm1.584-.803l11.21 6.38-2.81 2.81L5.194 1.01zm12.46 7.092l2.987 1.7c1.08.615 1.08 2.18 0 2.794l-2.987 1.7-3.09-3.097 3.09-3.097zM13.594 13.8l2.81 2.81-11.21 6.38L13.594 13.8z"/>
             </svg>
-            Download on Google Play
+            Google Play (Closed Testing)
           </a>
           <a href="#video" class="btn btn-secondary">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
@@ -845,12 +926,23 @@
           <a href="https://manueel21.github.io/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Manuel Sintos Portfolio &rarr;</a>
         </div>
 
+        <div class="closed-testing-notice" role="note" aria-label="Google Play Closed Testing notice">
+          <svg class="closed-testing-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <div>
+            <strong>Google Play Closed Testing:</strong> All apps on this site are currently under <strong>Google Play Closed Testing</strong> (not yet publicly released). Clicking a <strong>Google Play</strong> button will result in nothing / an unavailable page unless your Google account is enrolled as an invited closed tester. Email <a href="mailto:manuelsintos21@gmail.com">manuelsintos21@gmail.com</a> to request access.
+          </div>
+        </div>
+
         <div class="promo-showcase" id="showcase" role="region" aria-roledescription="carousel" aria-label="Chess Offline promotional screenshots" tabindex="0">
           <div class="banner-frame">
             <div class="carousel-viewport" id="carouselViewport">
               <div class="carousel-track" id="carouselTrack">
                 <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 8">
-                  <img src="./promos/promo-01-offline-chess.png" alt="Chess Offline — 100% Offline 3D Chess Home Screen" />
+                  <img src="./promos/promo-01-offline-chess.png" alt="Chess Offline — 100% Offline 3D Chess Home Screen &amp; Custom Board Editor" />
                 </div>
                 <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 8">
                   <img src="./promos/promo-02-p2p-lan-hotspot.png" alt="Chess Offline — Instant P2P, Wi-Fi LAN &amp; Hotspot Multiplayer" loading="lazy" />
@@ -936,14 +1028,14 @@
         <div class="section-head">
           <div class="section-eyebrow">Official Promo Video</div>
           <h2 id="videoHeading">See Chess Offline in Action</h2>
-          <p class="section-desc">Watch the official gameplay preview showcasing sculpted 3D Staunton boards, offline Wi-Fi LAN &amp; Hotspot multiplayer, Stockfish 19 AI, and 400 tactical puzzles.</p>
+          <p class="section-desc">Watch the official gameplay preview showcasing sculpted 3D Staunton boards, the Custom Setup Board Editor, offline Wi-Fi LAN &amp; Hotspot multiplayer, Stockfish 19 AI, and 400 tactical puzzles.</p>
         </div>
 
         <div class="video-showcase">
           <div class="banner-frame">
             <div class="video-frame">
               <iframe
-                src="https://www.youtube-nocookie.com/embed/0DdVOgB749E?rel=0"
+                src="https://www.youtube-nocookie.com/embed/tISSi098dao?rel=0"
                 title="Chess Offline: WiFi &amp; Hotspot - Official Promo Video"
                 loading="lazy"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -954,7 +1046,7 @@
           </div>
 
           <div class="video-meta">
-            <a href="https://youtu.be/0DdVOgB749E" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            <a href="https://youtu.be/tISSi098dao" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
               Watch on YouTube &nearr;
             </a>
@@ -1016,8 +1108,8 @@
             <div class="feature-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
             </div>
-            <h3>Game Analysis &amp; PGN Archive</h3>
-            <p>Review saved matches and imported Classic GM games with faster offline depth-14 Stockfish 19 Game Review starting from the Starting Position, an Engine Line card with figurine moves and evaluation bar, a live ECO Opening card (3,865+ offline openings), accuracy scores, move badges, smarter best-move &amp; alternative arrows, an interactive Pawn Promotion Picker (Q, R, B, N), a Saved Games archive with clean neutral 1 - 0 / 0 - 1 / Draw result badges, and PGN import/export.</p>
+            <h3>3D Board Editor, Game Analysis &amp; PGN</h3>
+            <p>Build any position right from Home in the new 3D Custom Setup Board Editor (drag-and-drop White/Black piece placement, Hand tool removal, turn toggle, flip, reset, clear, plus legality &amp; Stockfish 19 validation) and launch straight into Free Self Analysis or PRO Stockfish 19 Game Review. Review saved matches and Classic GM games at depth 14 from the Starting Position with an Engine Line card, live ECO Opening card (3,865+ offline openings), move badges, best-move arrows, Pawn Promotion Picker (Q, R, B, N), neutral 1 - 0 / 0 - 1 / Draw badges, and PGN import/export.</p>
           </article>
         </div>
       </div>
@@ -1054,9 +1146,10 @@
               </ul>
             </div>
             <div class="panel-actions">
-              <a href="https://play.google.com/store/apps/details?id=com.chessoffline.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Get on Google Play &nearr;</a>
+              <a href="https://play.google.com/store/apps/details?id=com.chessoffline.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary" title="Currently in Google Play Closed Testing — clicking this link will not open a public listing unless you are an invited tester.">Google Play (Closed Testing) &nearr;</a>
               <a href="mailto:manuelsintos21@gmail.com" class="btn btn-secondary">Support: manuelsintos21@gmail.com</a>
             </div>
+            <p class="panel-note">Note: Currently in Google Play Closed Testing — clicking the Google Play button works only for invited tester accounts.</p>
           </div>
         </div>
       </div>
@@ -1069,7 +1162,7 @@
       <div class="footer-links">
         <a href="./index.html">Overview</a>
         <a href="https://play.google.com/store/apps/details?id=com.chessoffline.app" target="_blank" rel="noopener noreferrer">Google Play</a>
-        <a href="https://youtu.be/0DdVOgB749E" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://youtu.be/tISSi098dao" target="_blank" rel="noopener noreferrer">YouTube</a>
         <a href="./privacy-policy.html">Privacy Policy</a>
         <a href="mailto:manuelsintos21@gmail.com">Contact</a>
         <a href="https://manueel21.github.io/" target="_blank" rel="noopener noreferrer">Manuel Sintos Portfolio</a>
