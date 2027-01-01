@@ -171,10 +171,11 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       font-size: 0.92rem;
       font-weight: 500;
       color: var(--text-secondary);
+      white-space: nowrap;
     }
 
     .nav-links a { color: var(--text-secondary); transition: color 0.18s ease; }
@@ -498,6 +499,44 @@
       outline: none;
     }
 
+    /* Official promo video */
+    .video-showcase {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg-deep);
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .video-meta {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .section,
+    .promo-showcase {
+      scroll-margin-top: 84px;
+    }
+
     /* Quick stats strip */
     .stats-strip {
       display: grid;
@@ -709,6 +748,10 @@
       .stats-strip { grid-template-columns: repeat(2, 1fr); }
     }
 
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+    }
+
     @media (max-width: 640px) {
       .nav-links { display: none; }
       .nav-play-btn { padding: 7px 11px; font-size: 0.8rem; }
@@ -748,6 +791,7 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="./index.html" class="active">Overview</a>
         <a href="#showcase">Gallery</a>
+        <a href="#video">Video</a>
         <a href="#features">Features</a>
         <a href="#privacy">Privacy</a>
         <a href="./privacy-policy.html">Privacy Policy</a>
@@ -788,6 +832,10 @@
               <path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.224-.998.61-1.336zm1.584-.803l11.21 6.38-2.81 2.81L5.194 1.01zm12.46 7.092l2.987 1.7c1.08.615 1.08 2.18 0 2.794l-2.987 1.7-3.09-3.097 3.09-3.097zM13.594 13.8l2.81 2.81-11.21 6.38L13.594 13.8z"/>
             </svg>
             Download on Google Play
+          </a>
+          <a href="#video" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+            Watch Video
           </a>
           <a href="./privacy-policy.html" class="btn btn-secondary">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
@@ -878,6 +926,38 @@
           <div class="stat-card">
             <div class="stat-value">5 Themes</div>
             <div class="stat-label">Free 3D Staunton Board</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="video" aria-labelledby="videoHeading">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Official Promo Video</div>
+          <h2 id="videoHeading">See Chess Offline in Action</h2>
+          <p class="section-desc">Watch the official gameplay preview showcasing sculpted 3D Staunton boards, offline Wi-Fi LAN &amp; Hotspot multiplayer, Stockfish 19 AI, and 400 tactical puzzles.</p>
+        </div>
+
+        <div class="video-showcase">
+          <div class="banner-frame">
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/0DdVOgB749E?rel=0"
+                title="Chess Offline: WiFi &amp; Hotspot - Official Promo Video"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="video-meta">
+            <a href="https://youtu.be/0DdVOgB749E" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              Watch on YouTube &nearr;
+            </a>
           </div>
         </div>
       </div>
@@ -990,6 +1070,7 @@
       <div class="footer-links">
         <a href="./index.html">Overview</a>
         <a href="https://play.google.com/store/apps/details?id=com.chessoffline.app" target="_blank" rel="noopener noreferrer">Google Play</a>
+        <a href="https://youtu.be/0DdVOgB749E" target="_blank" rel="noopener noreferrer">YouTube</a>
         <a href="./privacy-policy.html">Privacy Policy</a>
         <a href="mailto:manuelsintos21@gmail.com">Contact</a>
         <a href="https://manueel21.github.io/" target="_blank" rel="noopener noreferrer">Manuel Sintos Portfolio</a>
