@@ -6,6 +6,7 @@ Official website and Privacy Policy for **Chess Offline: WiFi & Hotspot** (`com.
 
 - **Google Play:** https://play.google.com/store/apps/details?id=com.chessoffline.app
 - **Landing Page:** https://manueel21.github.io/chess-offline/
+- **Promo Video (YouTube):** https://youtu.be/0DdVOgB749E
 - **Privacy Policy:** https://manueel21.github.io/chess-offline/privacy-policy.html
 - **Developer Portfolio:** https://manueel21.github.io/
 
